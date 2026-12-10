@@ -1,0 +1,13 @@
+{
+  "title": "Call of Duty: Modern Warfare 3",
+  "title_id": "415608CB",
+  "version": "0.0.0.2",
+  "discs": {
+    "1": {
+      "media_id": "30775D59",
+      "executables": {
+        "default.xex": "e94de720373d668a2bd592dfc74339bfbbc98cca993176fcd055b1449633bcd1"
+      }
+    }
+  }
+}

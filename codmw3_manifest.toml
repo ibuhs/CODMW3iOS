@@ -1,0 +1,14 @@
+template_dir = "templates"
+
+[project]
+name = "codmw3"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# The script VM (sub_822BA910) recovers from script errors with setjmp/longjmp.
+# Addresses belong to default.xex 0.0.0.2 (title 415608CB, media 30775D59).
+setjmp_address = 0x824C0AF0
+longjmp_address = 0x824C1590
