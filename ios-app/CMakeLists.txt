@@ -40,8 +40,10 @@ if (NOT EXISTS "${REXGLUE_IOS_SOURCE}/thirdparty/sdl3/include/SDL3/SDL_main.h")
   message(FATAL_ERROR "Set REXGLUE_IOS_SOURCE to the patched ReXGlue checkout with submodules")
 endif ()
 
-add_executable(codmw3 MACOSX_BUNDLE main.mm game_overlay.mm game_settings.mm guest_hooks.mm)
+add_executable(codmw3 MACOSX_BUNDLE main.mm game_overlay.mm game_settings.mm guest_hooks.mm
+               ../game_fixes.cpp)
 set_target_properties(codmw3 PROPERTIES
+  CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
   MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/Info.plist.in"
   MACOSX_BUNDLE_GUI_IDENTIFIER "${CODMW3_BUNDLE_IDENTIFIER}"
   OBJCXX_STANDARD 23 OBJCXX_STANDARD_REQUIRED ON OBJCXX_EXTENSIONS OFF

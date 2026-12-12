@@ -64,6 +64,7 @@ def main() -> int:
         (work_dir / "src").mkdir(exist_ok=True)
         write_if_changed(work_dir / "CMakeLists.txt", (PROJECT / "mac-app/CMakeLists.txt").read_bytes())
         write_if_changed(work_dir / "src/main.cpp", (PROJECT / "mac-app/main.cpp").read_bytes())
+        write_if_changed(work_dir / "src/game_fixes.cpp", (PROJECT / "game_fixes.cpp").read_bytes())
     except (OSError, ValueError) as exc:
         parser.exit(1, f"FAIL Call Of Duty Modern Warfare 3: {exc}\n")
 

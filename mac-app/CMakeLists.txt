@@ -10,5 +10,5 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(rexglue 0.13.1 REQUIRED CONFIG)
 rexglue_project(codmw3 OUTPUT_DIR generated/default)
 
-add_executable(codmw3 src/main.cpp)
+add_executable(codmw3 src/main.cpp src/game_fixes.cpp)
 rexglue_setup_target(codmw3)

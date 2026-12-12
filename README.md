@@ -226,7 +226,11 @@ ReXGlue 0.13.1 generated 77 C++ files holding 24,957 functions from the verified
 
 ### Script error jumps
 
-The game's script interpreter (`sub_822BA910`, an opcode loop over a 153-entry jump table) protects each script call with `setjmp` and recovers from script errors with `longjmp`. Translated as plain functions, `longjmp` returned to the wrong place with the interpreter's base register cleared, and **New Game** crashed with a write to guest address `0x2034`. The [manifest](codmw3_manifest.toml) maps the Xbox CRT's `setjmp` and `longjmp`, at `0x824C0AF0` and `0x824C1590`, to ReXGlue's native jump handling. Both were found by shape: `setjmp` stores `f14`–`f31`, `r13`–`r31` from offset 152 and the vector registers into the buffer, and `longjmp` reads the same layout back with `r3` as the buffer and `r4` as the return value. Nothing else was needed for the campaign.
+The game's script interpreter (`sub_822BA910`, an opcode loop over a 153-entry jump table) protects each script call with `setjmp` and recovers from script errors with `longjmp`. Translated as plain functions, `longjmp` returned to the wrong place with the interpreter's base register cleared, and **New Game** crashed with a write to guest address `0x2034`. The [manifest](codmw3_manifest.toml) maps the Xbox CRT's `setjmp` and `longjmp`, at `0x824C0AF0` and `0x824C1590`, to ReXGlue's native jump handling. Both were found by shape: `setjmp` stores `f14`–`f31`, `r13`–`r31` from offset 152 and the vector registers into the buffer, and `longjmp` reads the same layout back with `r3` as the buffer and `r4` as the return value.
+
+### AI state table
+
+`sub_821CF6C8` looks up the handler for an actor's state and jumps to it. The handlers are separate functions, but ReXGlue translated the jump as a `switch` whose only cases are empty, which stops the game when it runs. [game_fixes.cpp](game_fixes.cpp) replaces the function with the same steps ending in a call to the handler. The fault was found through [CODGhostsiOS](https://github.com/ibuhs/CODGhostsiOS), which has the same function and crashed in it when a dog's AI first changed state. No crash had been seen here, and a resumed mission played normally on macOS with the replacement.
 
 ### Audio
 
@@ -262,6 +266,7 @@ The patches are shared with the other ports they were written for. Patches 0007 
 | Path | Contents |
 | --- | --- |
 | [stage.py](stage.py), [tools/](tools) | Disc verification and staging |
+| [game_fixes.cpp](game_fixes.cpp) | The AI state hook, shared by both hosts |
 | [codmw3_manifest.toml](codmw3_manifest.toml), [disc-manifest.json](disc-manifest.json) | Recompilation manifest and pinned disc hash |
 | [templates/](templates) | Code generation template |
 | [ios-cpu/](ios-cpu) | Build of the recompiled main executable |
