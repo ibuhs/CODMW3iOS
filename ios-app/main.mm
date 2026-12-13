@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -14,6 +15,7 @@
 #include "codmw3_init.h"
 #include "game_overlay.h"
 #include "game_settings.h"
+#include "../renderer_options.h"
 
 #include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_main.h>
@@ -22,7 +24,9 @@ namespace {
 
 class Codmw3App final : public rex::app::TitleApp {
  public:
-  Codmw3App() : TitleApp("codmw3", kPPCImageConfig) {}
+  Codmw3App() : TitleApp("codmw3", kPPCImageConfig) {
+    codmw3::ConfigureShaders(background_shaders::Enabled(codmw3::kBackgroundByDefault));
+  }
 };
 
 // The direct Metal driver when the app bundles it, otherwise Vulkan on MoltenVK. Setting
